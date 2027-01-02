@@ -388,6 +388,7 @@ impl App {
             priority_pressure: None,
             slack_access: None,
             fresh_context: None,
+            carried: None,
             notes_changed: false,
             chat_style: false,
             knows_tasks: false,
@@ -444,6 +445,17 @@ impl App {
         f(&mut s.meta);
         self.publish_meta(&mut s.meta);
         true
+    }
+
+    pub fn move_engine(&self, sid: &str, change: impl FnOnce(&mut Meta, bool) -> anyhow::Result<()>) -> anyhow::Result<Backend> {
+        let mut map = self.sessions.lock().unwrap();
+        let s = map.get_mut(sid).ok_or_else(|| anyhow::anyhow!("no such session"))?;
+        let spoken = s.events.iter().any(|e| e["type"] == "user_message");
+        change(&mut s.meta, spoken)?;
+        s.engine_ref = None;
+        self.store.engine_ref(sid, "");
+        self.publish_meta(&mut s.meta);
+        Ok(std::mem::replace(&mut s.backend, Backend::Pending))
     }
 
     pub fn cancel_claude_resume(&self, sid: &str, stop_requested: bool) {

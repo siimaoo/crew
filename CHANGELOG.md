@@ -7,6 +7,7 @@ Each version is a [GitHub release](https://github.com/giovaniif/crew/releases) w
 - **Use tools on your PC from your server.** The Windows app has **Local Tools…** under the Crew icon by the clock: add an MCP server running on your PC, such as Figma desktop's, and your sessions can use it while Crew is open. See [docs/windows.md](docs/windows.md).
 - **Settings → Savings** shows how many tokens rtk saved, in total and per subscription.
 - **rtk comes with Crew.** The Docker image, Crew's host installer and **This PC** on Windows install [rtk](https://github.com/rtk-ai/rtk), and Crew sets up Codex, Antigravity, Gemini CLI and OpenCode to use it, extra accounts included, so command output takes fewer tokens. Claude Code is not set up yet, and rtk does not support Grok. `CREW_RTK=off` stops Crew setting it up. See [docs/web.md](docs/web.md#rtk).
+- **Change engine or account without leaving the session.** Pick a model from another engine or subscription and the same conversation carries on there. The new one gets a summary of the work so far with your next message.
 
 ## 0.40.1 (2027-01-01)
 
