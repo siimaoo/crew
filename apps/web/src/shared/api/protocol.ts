@@ -1098,3 +1098,5 @@ export interface Agent {
 export type PcCall = { op: "pc.call"; id: number; tool: string; body?: unknown; end?: boolean; session: string | null; version: string | null };
 export type PcOffer = { op: "pc.offer"; tools: string[] };
 export type PcReply = { op: "pc.reply"; id: number; status?: number; session?: string | null; messages?: unknown[]; error?: string };
+export type RtkRow = { engine: Engine | ""; account: string; commands: number; input: number; output: number; saved: number };
+export type RtkSavings = { installed: boolean; rows: RtkRow[] };
